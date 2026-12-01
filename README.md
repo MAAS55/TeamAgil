@@ -1,9 +1,13 @@
-# Evenemang projekt
+# Evenemang-projekt
+
+**EventFlow** är en evenemangsplattform där besökare kan upptäcka, söka och anmäla sig till evenemang på ett ställe.
+
+> **Motto:** Funktion först, allt annat efter.
 
 ## projektets syfte och målgrupp
 Evenemangsinfo ligger utspritt på många plattformar. Det saknas en smidig och attraktiv ingång för personer som är nyfikna och intresserade men som aldrig tidigare har gått på ett event.
 
-Lokalbo i Sundsvall som vill hitta på något i helgen
+Lokalbo som vill hitta på något i helgen
 Förälder som letar barnvänliga aktiviteter
 Nyinflyttad som vill lära känna staden
 Turist på besök några dagar
@@ -167,7 +171,64 @@ SELECT * FROM Back_log
 
 ## externt API och kända begränsningar
 
-## testinstruktioner
+## Endpoints vi använder
+
+| Endpoint | Metod | Beskrivning |
+| --- | --- | --- |
+| `/api/events` | GET | Lista med alla evenemang |
+| `/api/events/{id}` | GET | Ett evenemang (t.ex. `/api/events/1`) |
+| `/api/test/empty` | GET | Returnerar en giltig tom lista (för test av empty-läget) |
+| `/api/test/error` | GET | Simulerat 500-fel (för test av error-läget) |
+
+### Datastruktur
+
+Varje evenemang innehåller: `id`, `title`, `description`, `startsAt`, `category`, `organizer`, `venue`.
+
+### Kända begränsningar
+
+- **GET only** — API:t har inga skrivfunktioner. Bokningar sparas lokalt i vår egen databas, inte via API:t.
+- **Ingen autentisering** — ingen API-nyckel krävs. Lokal HTTP används endast under utveckling.
+- **Fasta datum** — alla fiktiva evenemang ligger i december 2026. API:t returnerar även evenemang med passerade datum; frontend filtrerar bort dessa.
+- **Ingen paginering** — hela listan hämtas i ett anrop. Fungerar för kursens datamängd, skulle behöva pagineras vid större volym.
+- **Sökning sker i frontend** — API:t stödjer inte query-parametrar för sökning eller filtrering.
+- **Lokal miljö** — API:t måste köras på samma maskin som frontend; inget publikt hostat alternativ finns.
+
+---
+
+## Testinstruktioner
+
+### Förutsättningar
+
+- .NET 10 SDK installerat
+- Modern webbläsare (Chrome, Edge eller Firefox)
+- SQL Server med vår databas återställd (se `docs/database-setup.md`)
+
+### Testmatris — kör i DevTools
+
+| Scenario | Hur det testas | Förväntat UI |
+| --- | --- | --- |
+| Success | `/api/events` | Data visas |
+| Empty | `/api/test/empty` | "Inga evenemang hittades" (ej fel) |
+| Saknas | `/api/events/9999` | Begripligt "hittades inte"-meddelande |
+| Serverfel | `/api/test/error` | "Försök igen senare" |
+| Nätverksfel | Stoppa API:t eller DevTools "Offline" | "Tjänsten kan inte nås" |
+
+### Kontrollera i DevTools
+
+- **Network-fliken:** request URL, metod, status, response body, tidpunkt, varaktighet.
+- **Console:** inga oväntade fel eller varningar.
+- **Slow 3G-profil:** verifierar att loading-läget faktiskt syns.
+
+### Formulärtest
+
+| Scenario | Förväntat resultat |
+| --- | --- |
+| Alla fält tomma | Felmeddelande |
+| Ett obligatoriskt fält saknas | Felmeddelande |
+| Endast blanksteg | Felmeddelande (fångas av `trim()`) |
+| Giltiga värden | Bekräftelse visas |
+| Skicka med Enter | Samma flöde som submit-knappen |
+| Rätta tidigare fel | Bekräftelse ersätter felet |
 
 ## säkerhets- och integritetsbeslut
 

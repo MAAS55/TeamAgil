@@ -1,9 +1,17 @@
 # Evenemang projekt
 
 ## projektets syfte och målgrupp
+Evenemangsinfo ligger utspritt på många plattformar. Det saknas en smidig och attraktiv ingång för personer som är nyfikna och intresserade men som aldrig tidigare har gått på ett event.
+
+Lokalbo i Sundsvall som vill hitta på något i helgen
+Förälder som letar barnvänliga aktiviteter
+Nyinflyttad som vill lära känna staden
+Turist på besök några dagar
+
 
 
 ## kundvärde
+Tillit, användbarhet, smidighet, tillgänglighet   
 
 ## centralt användarflöde
 1. **Start sida:** Användaren kan navigera genom 3 knapparna som finns på huvudmenyn. 
